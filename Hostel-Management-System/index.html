@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A responsive Hostel Management System built with HTML, CSS and JavaScript.">
+  <title>Hostel Management System</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">H</span><span><b>StayWise</b><small>HOSTEL MANAGEMENT SYSTEM</small></span></a>
+  <div class="top-status"><span class="online-dot"></span> Management Dashboard</div>
+</header>
+
+<main class="page">
+  <section class="welcome">
+    <div><p class="eyebrow">HOSTEL OVERVIEW</p><h1>Hostel Dashboard</h1><p class="muted">Manage residents, rooms and monthly payments from one place.</p></div>
+    <button class="btn btn-primary" id="addResidentBtn">＋ Add Resident</button>
+  </section>
+
+  <section class="stats-grid">
+    <article class="stat-card"><span class="stat-icon violet">♙</span><div><span>Total Residents</span><strong id="totalResidents">0</strong></div></article>
+    <article class="stat-card"><span class="stat-icon blue">▦</span><div><span>Total Rooms</span><strong id="totalRooms">0</strong></div></article>
+    <article class="stat-card"><span class="stat-icon green">⌂</span><div><span>Occupied Beds</span><strong id="occupiedBeds">0</strong></div></article>
+    <article class="stat-card"><span class="stat-icon amber">৳</span><div><span>Payments Due</span><strong id="paymentsDue">৳0</strong></div></article>
+  </section>
+
+  <section class="panel">
+    <div class="panel-header">
+      <div><h2>Resident Records</h2><p class="muted">Add, update and track hostel residents.</p></div>
+      <div class="controls">
+        <input id="searchInput" type="search" placeholder="Search name, ID or room" aria-label="Search residents">
+        <select id="statusFilter" aria-label="Filter payment status"><option value="">All Payment Status</option><option value="Paid">Paid</option><option value="Due">Due</option></select>
+        <button class="btn btn-light" id="exportBtn">↓ Export CSV</button>
+      </div>
+    </div>
+    <div class="table-scroll">
+      <table>
+        <thead><tr><th>Resident</th><th>Resident ID</th><th>Room</th><th>Phone</th><th>Monthly Rent</th><th>Payment Status</th><th>Actions</th></tr></thead>
+        <tbody id="residentTable"><tr><td colspan="7" class="empty">No residents added yet. Click “Add Resident” to begin.</td></tr></tbody>
+      </table>
+    </div>
+    <div class="panel-footer"><span id="recordCount">0 records</span><button class="link-btn" id="sampleDataBtn">Load sample data</button></div>
+  </section>
+
+  <section class="panel rooms-panel">
+    <div class="panel-header"><div><h2>Room Overview</h2><p class="muted">Track room capacity and available beds.</p></div><button class="btn btn-light" id="addRoomBtn">＋ Add Room</button></div>
+    <div id="roomGrid" class="room-grid"><p class="empty">No rooms added yet.</p></div>
+  </section>
+
+  <p class="notice"><b>Note:</b> Information is saved in this browser using Local Storage. This demo does not connect to an online database or payment gateway.</p>
+</main>
+
+<dialog id="residentDialog" class="modal">
+  <form id="residentForm">
+    <div class="modal-heading"><div><p class="eyebrow">RESIDENT INFORMATION</p><h2 id="residentFormTitle">Add Resident</h2></div><button type="button" class="close-btn" id="closeResidentDialog">×</button></div>
+    <div class="form-grid">
+      <label>Full name<input name="name" required maxlength="70" placeholder="Resident full name"></label>
+      <label>Resident ID<input name="residentId" required maxlength="25" placeholder="e.g. HST-1001"></label>
+      <label>Phone number<input name="phone" required maxlength="25" placeholder="e.g. 01XXXXXXXXX"></label>
+      <label>Room number<input name="room" required maxlength="20" placeholder="e.g. A-101"></label>
+      <label>Monthly rent (৳)<input name="rent" type="number" required min="0" step="1" placeholder="Monthly rent"></label>
+      <label>Payment status<select name="paymentStatus"><option value="Paid">Paid</option><option value="Due">Due</option></select></label>
+      <label class="full-width">Joining date<input name="joiningDate" type="date"></label>
+    </div>
+    <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelResidentDialog">Cancel</button><button type="submit" class="btn btn-primary">Save Resident</button></div>
+  </form>
+</dialog>
+
+<dialog id="roomDialog" class="modal">
+  <form id="roomForm">
+    <div class="modal-heading"><div><p class="eyebrow">ROOM INFORMATION</p><h2>Add Room</h2></div><button type="button" class="close-btn" id="closeRoomDialog">×</button></div>
+    <div class="form-grid">
+      <label>Room number<input name="roomNumber" required maxlength="20" placeholder="e.g. A-101"></label>
+      <label>Bed capacity<input name="capacity" type="number" required min="1" max="20" step="1" placeholder="Number of beds"></label>
+      <label>Monthly rent per bed (৳)<input name="rent" type="number" required min="0" step="1" placeholder="Rent amount"></label>
+      <label>Room type<select name="roomType"><option>Shared</option><option>Single</option><option>Double</option><option>Other</option></select></label>
+    </div>
+    <div class="modal-actions"><button type="button" class="btn btn-light" id="cancelRoomDialog">Cancel</button><button type="submit" class="btn btn-primary">Save Room</button></div>
+  </form>
+</dialog>
+
+<dialog id="detailsDialog" class="modal">
+  <div class="modal-heading"><div><p class="eyebrow">RESIDENT PROFILE</p><h2>Resident Details</h2></div><button type="button" class="close-btn" id="closeDetailsDialog">×</button></div>
+  <div id="residentDetails"></div>
+  <div class="modal-actions"><button class="btn btn-light" id="togglePaymentBtn">Mark as Paid</button><button class="btn btn-primary" id="doneDetailsBtn">Done</button></div>
+</dialog>
+
+<footer>StayWise · Hostel Management System</footer>
+<script src="js/storage.js"></script>
+<script src="js/hostel.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
